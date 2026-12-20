@@ -53,8 +53,8 @@ export type ExperienceStory = {
   summary: string;
   body: string;
   flow?: FlowStep[];
-  /** Optional dot-matrix visual: renders `count` cells with a few labelled ones. */
-  matrix?: { count: number; caption: string; labels: string[] };
+  /** Optional dot-matrix visual: `count` cells, the first `filled` highlighted. */
+  matrix?: { count: number; filled?: number; caption: string; labels: string[] };
   stack: string[];
 };
 
@@ -62,6 +62,7 @@ export type Experience = {
   company: string;
   client: string;
   role: string;
+  period: string;
   context: string;
   stories: ExperienceStory[];
 };
@@ -98,6 +99,7 @@ export type EducationItem = {
   school: string;
   degree: string;
   period: string;
-  note?: string;
+  /** e.g. { label: "Coursework", value: "..." } */
+  detail?: { label: string; value: string };
   certificates?: ExternalLink[];
 };

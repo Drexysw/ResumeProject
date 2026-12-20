@@ -7,15 +7,16 @@ export const projects: Project[] = [
     name: "GuessTheNextWord",
     tagline: "A word-chain party game you play with your voice.",
     description:
-      "A local multiplayer word-chain game with speech-to-text input. Players take turns saying the next word out loud, speech-to-text turns it into input, words get validated, and an elimination timer keeps the pressure on.",
+      "A local multiplayer word-chain game with a React Native client, an ASP.NET Core API and speech-to-text for hands-free input. Players say the next word out loud, the rules decide whether it counts, and an elimination timer keeps the pressure on.",
     stack: ["React Native", "ASP.NET Core", "Entity Framework Core", "MSSQL"],
     highlights: [
       "React Native frontend",
       "ASP.NET Core backend",
       "Speech-to-text input",
-      "Game-state management",
-      "Word validation",
-      "Elimination timers",
+      "MSSQL schema designed with EF Core",
+      "Game state, word history and elimination timers",
+      "Rejects repeats and broken word chains",
+      "Rejects invalid geographical or personal names",
     ],
     challenges: [
       {
@@ -23,12 +24,12 @@ export const projects: Project[] = [
         text: "Turning a spoken word into a game move means speech-to-text output becomes input to the game rules — so what the microphone hears has to be something the game can judge.",
       },
       {
-        title: "One source of truth for the game",
-        text: "Turns, players and eliminations live in a game state shared between the React Native client and the ASP.NET Core API, so both sides have to agree on what happened.",
+        title: "A schema for a game",
+        text: "I designed the MSSQL schema with EF Core around three things the game has to remember: the game state, the history of every word played, and the elimination timers.",
       },
       {
         title: "Rules that need a referee",
-        text: "Every word has to be checked before the game moves on, with an ASP.NET Core API, Entity Framework Core and MSSQL behind the app.",
+        text: "Every word is checked before the game moves on: repeats are rejected using the word history, broken chains are rejected, and so are invalid geographical or personal names.",
       },
       {
         title: "Time as a rule",

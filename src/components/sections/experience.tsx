@@ -46,6 +46,10 @@ export function Experience() {
                   <p className="label">Client</p>
                   <p className="mt-2 font-medium">{experience.client}</p>
                 </div>
+                <div className="col-span-2 bg-bg p-4">
+                  <p className="label">Period</p>
+                  <p className="mt-2 font-medium">{experience.period}</p>
+                </div>
               </div>
               <p className="mt-6 text-sm leading-relaxed text-muted">
                 {experience.stories.length} threads of work. Open any of them for the technical story.
@@ -183,24 +187,28 @@ function Connector({ delay }: { delay: number }) {
   );
 }
 
-function Matrix({ count, caption, labels }: NonNullable<ExperienceStory["matrix"]>) {
+function Matrix({ count, filled = count, caption, labels }: NonNullable<ExperienceStory["matrix"]>) {
   return (
     <figure className="mt-8">
       <div
         className="grid max-w-[34rem] gap-1.5"
-        style={{ gridTemplateColumns: "repeat(14, minmax(0, 1fr))" }}
+        style={{ gridTemplateColumns: "repeat(15, minmax(0, 1fr))" }}
         aria-hidden
       >
-        {Array.from({ length: count }, (_, i) => (
-          <motion.span
-            key={i}
-            className="aspect-square rounded-[3px] border border-line"
-            initial={{ backgroundColor: "rgba(0,0,0,0)" }}
-            animate={{ backgroundColor: "var(--accent)" }}
-            transition={{ delay: 0.2 + i * 0.018, duration: 0.3 }}
-            style={{ opacity: i < labels.length ? 1 : 0.55 }}
-          />
-        ))}
+        {Array.from({ length: count }, (_, i) =>
+          i < filled ? (
+            <motion.span
+              key={i}
+              className="aspect-square rounded-[3px] border border-line"
+              initial={{ backgroundColor: "rgba(0,0,0,0)" }}
+              animate={{ backgroundColor: "var(--accent)" }}
+              transition={{ delay: 0.2 + i * 0.018, duration: 0.3 }}
+              style={{ opacity: i < labels.length ? 1 : 0.55 }}
+            />
+          ) : (
+            <span key={i} className="aspect-square rounded-[3px] border border-line" />
+          ),
+        )}
       </div>
       <figcaption className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-muted">
         <span className="text-fg">{caption}</span>
@@ -210,7 +218,7 @@ function Matrix({ count, caption, labels }: NonNullable<ExperienceStory["matrix"
             {l}
           </span>
         ))}
-        <span className="text-faint">· one square ≈ one integration</span>
+        <span className="text-faint">· one square ≈ one integration{filled < count ? " · filled = migrated" : ""}</span>
       </figcaption>
     </figure>
   );

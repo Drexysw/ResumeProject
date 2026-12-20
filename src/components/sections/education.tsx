@@ -1,5 +1,5 @@
 import { educationStage } from "@/content/profile";
-import { education } from "@/content/skills";
+import { certifications, education } from "@/content/skills";
 import { Reveal } from "@/components/ui/reveal";
 
 export function Education() {
@@ -33,6 +33,12 @@ export function Education() {
                   </div>
                   <p className="font-mono text-xs text-faint sm:text-right">{e.period}</p>
                 </div>
+                {e.detail && (
+                  <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+                    <span className="label mr-2">{e.detail.label}</span>
+                    {e.detail.value}
+                  </p>
+                )}
                 {e.certificates && (
                   <details className="group mt-5">
                     <summary className="inline-flex cursor-pointer list-none items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-fg [&::-webkit-details-marker]:hidden">
@@ -64,6 +70,18 @@ export function Education() {
               </Reveal>
             </li>
           ))}
+          <li className="border-t border-line pt-7">
+            <Reveal delay={education.length * 0.08}>
+              <h3 className="label">Certifications</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {certifications.map((c) => (
+                  <li key={c} className="rounded-full border border-line px-3 py-1.5 text-xs text-muted">
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </li>
         </ol>
       </div>
     </section>
